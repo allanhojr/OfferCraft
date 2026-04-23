@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfferCraft — AI Sales Offer Generator</title>
+  <meta name="description" content="Generate high-converting sales offers instantly using AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">⚡</span>
+        OfferCraft
+      </a>
+      <span class="badge-pill">AI Offer Generator</span>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- ── Left Panel: Form ──────────────────────────────────────────────── -->
+    <section class="panel panel-form">
+      <div class="panel-inner">
+
+        <div class="form-header">
+          <h1>Deploy Offer</h1>
+          <p>Feed the parameters. Extract conversion-ready copy.</p>
+        </div>
+
+        <form id="offerForm" class="form" novalidate>
+
+          <div class="field">
+            <label for="product">Product / Service</label>
+            <input type="text" id="product" name="product"
+              placeholder="e.g. Conversion Mastery Course"
+              maxlength="200" autocomplete="off" required />
+            <span class="field-error" id="product-error"></span>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="audience">Target Audience</label>
+              <span class="char-counter" id="audienceCounter">0 / 800</span>
+            </div>
+            <textarea id="audience" name="audience" rows="3"
+              placeholder="e.g. Agency owners struggling to close high-ticket retainers — be specific for better output"
+              maxlength="800" required></textarea>
+            <span class="field-error" id="audience-error"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="price">Price Point</label>
+              <input type="text" id="price" name="price"
+                placeholder="e.g. $997 or $97/mo"
+                maxlength="50" autocomplete="off" required />
+              <span class="field-error" id="price-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="tone">Tone</label>
+              <select id="tone" name="tone">
+                <option value="bold">Bold &amp; Direct</option>
+                <option value="urgent">Urgent &amp; Scarce</option>
+                <option value="professional">Professional</option>
+                <option value="inspirational">Inspirational</option>
+                <option value="casual">Casual &amp; Friendly</option>
+              </select>
+              <span class="tone-preview" id="tonePreview"></span>
+            </div>
+          </div>
+
+          <div id="formError" class="alert-error" hidden></div>
+
+          <button type="submit" id="generateBtn" class="btn-generate">
+            <span id="btnText">⚡ Generate Offer</span>
+            <span id="btnLoading" hidden>
+              <span class="spinner"></span> Generating...
+            </span>
+          </button>
+
+        </form>
+
+        <!-- ── History ─────────────────────────────────────────────────── -->
+        <div class="history-section" id="historySection" hidden>
+          <button class="history-toggle" id="historyToggle" type="button">
+            <span class="history-toggle-label">
+              <span>⏱</span>
+              <span>Recent Offers</span>
+              <span class="history-badge" id="historyCount">0</span>
+            </span>
+            <span class="history-chevron" id="historyChevron">▾</span>
+          </button>
+          <div class="history-list" id="historyList" hidden></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Right Panel: Output ───────────────────────────────────────────── -->
+    <section class="panel panel-output">
+      <div class="panel-inner">
+
+        <div class="output-header">
+          <span class="output-label">▸ AI Output Terminal</span>
+          <div id="modeBadge" class="mode-badge" hidden>AI Generated</div>
+        </div>
+
+        <div class="output-box">
+
+          <!-- Empty state -->
+          <div id="emptyState" class="empty-state">
+            <span class="empty-icon">🛡</span>
+            <span class="empty-text">Awaiting Input</span>
+          </div>
+
+          <!-- Loading / Streaming state -->
+          <div id="loadingState" class="loading-state" hidden>
+            <div class="loading-top">
+              <span class="loading-pulse" id="loadingPulse">⚡</span>
+              <span id="loadingMsg">Connecting to AI...</span>
+              <span id="loadingSlowMsg" class="loading-slow" hidden>
+                Still working — OpenAI is taking a moment...
+              </span>
+            </div>
+            <pre id="streamingText" class="streaming-text"></pre>
+          </div>
+
+          <!-- Output content -->
+          <div id="outputContent" class="output-content" hidden>
+            <div class="output-toolbar">
+              <button id="regenBtn"    class="btn-tool">↺ Regenerate</button>
+              <button id="copyAllBtn"  class="btn-tool">⎘ Copy All</button>
+              <button id="downloadBtn" class="btn-tool">↓ Download</button>
+              <button id="printBtn"    class="btn-tool">⎙ Print</button>
+            </div>
+            <div id="sectionsContainer" class="sections-container"></div>
+          </div>
+
+        </div>
+
+        <p class="ai-disclosure">Content is AI-generated. Always review before publishing.</p>
+      </div>
+
+      <div class="glow glow-top"></div>
+      <div class="glow glow-bottom"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>&copy; <span id="year"></span> OfferCraft</span>
+    <nav class="footer-nav">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Service</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

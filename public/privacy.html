@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — OfferCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body style="display:flex;flex-direction:column;min-height:100dvh;">
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo"><span class="logo-icon">⚡</span> OfferCraft</a>
+      <span class="badge-pill">Command Center</span>
+    </div>
+  </header>
+
+  <div class="legal-page">
+    <a href="/" class="legal-back">&#8592; Return to Generator</a>
+    <h1>Privacy Policy</h1>
+    <p class="legal-date" id="privDate"></p>
+
+    <p>At OfferCraft, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our application.</p>
+
+    <h3>Information We Collect</h3>
+    <ul>
+      <li><strong>Provided Data:</strong> Product details, target audience descriptions, and pricing information you enter.</li>
+      <li><strong>Usage Data:</strong> Information about your interaction with the application.</li>
+    </ul>
+
+    <h3>How We Use Your Information</h3>
+    <ul>
+      <li>Generate customized marketing copy and offers based on your inputs</li>
+      <li>Improve AI models and generation algorithms</li>
+      <li>Monitor and analyze usage trends to improve your experience</li>
+    </ul>
+
+    <h3>AI and Content Generation</h3>
+    <p>OfferCraft uses artificial intelligence to generate marketing content based on the parameters you provide. By using the service, you acknowledge that your inputs may be processed by these AI systems.</p>
+
+    <h3>Data Retention</h3>
+    <p>We do not store the inputs you provide beyond the current session. Your data is processed to generate the offer copy and is not retained on our servers.</p>
+
+    <h3>Contact Us</h3>
+    <p>If you have questions about this Privacy Policy, please contact us at privacy@offercraft.example.com.</p>
+  </div>
+
+  <footer class="footer">
+    <span>&copy; <span class="footer-year"></span> OfferCraft</span>
+    <nav class="footer-nav">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Service</a>
+    </nav>
+  </footer>
+
+  <script>
+    const y = new Date().getFullYear();
+    document.querySelectorAll(".footer-year").forEach(el => el.textContent = y);
+    document.getElementById("privDate").textContent =
+      "Last updated: " + new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  </script>
+</body>
+</html>
